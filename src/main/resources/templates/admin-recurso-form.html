@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/styles/masterboys.css}">
+  <title>Admin - Recurso</title>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="mb-topbar">
+    <div class="mb-topbar-inner">
+      <div class="mb-brand">
+        <img src="/images/logo.png" alt="Master Boys">
+        <div class="mb-brand-title">
+          <strong>Master Boys</strong>
+          <span th:text="${modo=='editar'} ? 'Admin · Editar recurso' : 'Admin · Nuevo recurso'"></span>
+        </div>
+      </div>
+
+      <nav class="mb-nav">
+        <a href="/admin/eventos">Agenda</a>
+        <a href="/admin/recursos">Inventario</a>
+        <a href="/admin/panel">Panel</a>
+        <a href="/logout">Cerrar sesión</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="mb-container">
+
+    <div class="mb-card">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;">
+        <div>
+          <h1 style="margin:0 0 6px 0;"
+              th:text="${modo=='editar'} ? 'Editar recurso' : 'Nuevo recurso'"></h1>
+          <div style="opacity:.9;">Edita el inventario que se usa para validar disponibilidad.</div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="mb-btn mb-btn-secondary" href="/admin/recursos">⬅ Volver</a>
+          <a class="mb-btn mb-btn-secondary" href="/admin/panel">Panel</a>
+        </div>
+      </div>
+
+      <hr class="mb-hr">
+
+      <form class="mb-form"
+            th:action="@{/admin/recursos/guardar}"
+            th:object="${recurso}"
+            method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="mb-grid">
+
+          <div class="mb-field">
+            <label class="mb-label">Clave</label>
+            <input class="mb-input"
+                   type="text"
+                   th:field="*{clave}"
+                   placeholder="Ej. AUDIO_MASTER"
+                   required>
+            <div class="mb-help">Debe ser única. Úsala para identificar el recurso.</div>
+          </div>
+
+          <div class="mb-field">
+            <label class="mb-label">Nombre</label>
+            <input class="mb-input"
+                   type="text"
+                   th:field="*{nombre}"
+                   placeholder="Ej. Audio Master (2 básicos = 1 completo)"
+                   required>
+          </div>
+
+          <div class="mb-field">
+            <label class="mb-label">Stock total</label>
+            <input class="mb-input"
+                   type="number"
+                   min="0"
+                   th:field="*{stockTotal}"
+                   required>
+            <div class="mb-help">Cantidad disponible para asignar a eventos.</div>
+          </div>
+
+          <div class="mb-field" style="display:flex;align-items:center;gap:10px;margin-top:26px;">
+            <input class="mb-checkbox" type="checkbox" th:field="*{activo}">
+            <label class="mb-label" style="margin:0;">Activo</label>
+          </div>
+
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          <button class="mb-btn mb-btn-primary" type="submit">Guardar</button>
+          <a class="mb-btn mb-btn-secondary" href="/admin/recursos">Cancelar</a>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/styles/masterboys.css}">
+  <title>Login - Master Boys</title>
+</head>
+
+<body>
+
+  <!-- TOPBAR (pública) -->
+  <div class="mb-topbar">
+    <div class="mb-topbar-inner">
+      <div class="mb-brand">
+        <img src="/images/logo.png" alt="Master Boys">
+        <div class="mb-brand-title">
+          <strong>Master Boys</strong>
+          <span>Acceso</span>
+        </div>
+      </div>
+
+      <nav class="mb-nav">
+        <a href="/">Inicio</a>
+        <a href="/nosotros">Nosotros</a>
+        <a href="/paquetes">Paquetes</a>
+        <a href="/contacto">Contacto</a>
+        <a class="mb-nav-cta" href="/registro">Registrarme</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="mb-container">
+
+    <!-- Card centrada -->
+    <div class="mb-auth">
+      <div class="mb-card mb-auth-card">
+
+        <div class="mb-auth-head">
+          <h1 style="margin:0 0 6px 0;">Iniciar sesión</h1>
+          <p style="margin:0;opacity:.9;">
+            Entra para cotizar y administrar tu evento.
+          </p>
+        </div>
+
+        <!-- Alertas -->
+        <div th:if="${param.registered}" class="mb-alert ok" style="margin-top:12px;">
+          ✅ Registro exitoso. Ya puedes iniciar sesión.
+        </div>
+
+        <div th:if="${param.error}" class="mb-alert err" style="margin-top:12px;">
+          ❌ Credenciales incorrectas.
+        </div>
+
+        <div th:if="${param.logout}" class="mb-alert info" style="margin-top:12px;">
+          👋 Sesión cerrada.
+        </div>
+
+        <hr class="mb-hr">
+
+        <form class="mb-form" method="post" action="/login">
+
+          <div class="mb-field">
+            <label class="mb-label">Email</label>
+            <input class="mb-input" type="email" name="username" placeholder="correo@ejemplo.com" required>
+          </div>
+
+          <div class="mb-field">
+            <label class="mb-label">Contraseña</label>
+            <input class="mb-input" type="password" name="password" placeholder="••••••••" required>
+          </div>
+
+          <button class="mb-btn mb-btn-primary mb-btn-block" type="submit">
+            Entrar
+          </button>
+
+        </form>
+
+        <div class="mb-auth-links">
+          <p style="margin:10px 0 0 0;">
+            ¿No tienes cuenta?
+            <a class="mb-link" href="/registro">Regístrate</a>
+          </p>
+
+          <p style="margin:6px 0 0 0;">
+            <a class="mb-link" href="/">← Volver al inicio</a>
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

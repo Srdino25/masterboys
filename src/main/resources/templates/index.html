@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/styles/masterboys.css}">
+  <title>Audio e Iluminación Master Boys</title>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="mb-topbar">
+    <div class="mb-topbar-inner">
+      <div class="mb-brand">
+        <img src="/images/logo.png" alt="Master Boys">
+        <div class="mb-brand-title">
+          <strong>Master Boys</strong>
+          <span>Audio · Iluminación · Experiencias</span>
+        </div>
+      </div>
+
+      <nav class="mb-nav">
+        <a href="/">Inicio</a>
+        <a href="/nosotros">Nosotros</a>
+        <a href="/paquetes">Paquetes</a>
+        <a href="/contacto">Contacto</a>
+        <a class="mb-nav-cta" href="/login">Iniciar sesión</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="mb-container">
+
+    <!-- HERO -->
+    <div class="mb-hero">
+      <div class="mb-hero-left">
+        <span class="mb-pill">Audio e Iluminación Master Boys</span>
+
+        <h1 class="mb-hero-title">
+          Haz que tu evento se vea y se escuche<br>
+          <span class="mb-accent">como un evento grande</span>.
+        </h1>
+
+        <p class="mb-hero-sub">
+          Cotiza en minutos: selecciona fecha, horario y servicios. El sistema valida disponibilidad y aplica
+          descuentos automáticamente.
+        </p>
+
+        <div class="mb-hero-actions">
+          <a class="mb-btn mb-btn-primary" href="/login">Cotizar ahora</a>
+          <a class="mb-btn mb-btn-secondary" href="/paquetes">Ver servicios</a>
+        </div>
+
+        <br>
+        <br>
+        <div class="mb-hero-badges">
+          <div class="mb-mini">
+            <strong>✔ Descuento automático</strong>
+            <span>2% por servicio · máximo 20%</span>
+          </div>
+          <div class="mb-mini">
+            <strong>✔ Validación de agenda</strong>
+            <span>Evita traslapes y faltantes</span>
+          </div>
+          <div class="mb-mini">
+            <strong>✔ Eventos completos</strong>
+            <span>Audio, iluminación, pista, botargas…</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-hero-right">
+        <!-- Cambia la imagen a la que tú uses -->
+      </div>
+    </div>
+
+    <br>
+    <br>
+    <br>
+    <br>
+
+    <!-- SECCIÓN: SERVICIOS DESTACADOS -->
+    <div class="mb-section">
+      <div class="mb-section-head">
+        <h2>Servicios destacados</h2>
+        <p>Los más pedidos para bodas, XV y eventos familiares.</p>
+      </div>
+
+      <div class="mb-grid">
+  <div class="mb-col-12 mb-col-md-4">
+    <div class="mb-card mb-card-hover">
+      <h3>🎧 Audio</h3>
+      <p>Audio básico (pequeño) o audio completo (grande). Ideal para cualquier tipo de evento.</p>
+      <a class="mb-link" th:href="@{/audio}">Ver audio →</a>
+    </div>
+  </div>
+
+  <div class="mb-col-12 mb-col-md-4">
+    <div class="mb-card mb-card-hover">
+      <h3>💡 Iluminación</h3>
+      <p>Iluminación básica o completa + láser. Dale ambiente real a tu pista.</p>
+      <a class="mb-link" th:href="@{/iluminacion}">Ver iluminación →</a>
+    </div>
+  </div>
+
+  <div class="mb-col-12 mb-col-md-4">
+    <div class="mb-card mb-card-hover">
+      <h3>🪩 Pistas y show</h3>
+      <p>Pista iluminada, botargas, robot iluminado, máquina de humo y más.</p>
+      <a class="mb-link" th:href="@{/extras}">Ver extras →</a>
+    </div>
+  </div>
+</div>
+
+    </div>
+
+    <!-- CTA FINAL -->
+    <div class="mb-card mb-cta">
+      <div>
+        <h2 style="margin:0 0 6px 0;">¿Listo para cotizar?</h2>
+        <p style="opacity:.9;margin:0;">
+          Inicia sesión y arma tu evento a tu gusto. Te diremos si hay disponibilidad en tu fecha.
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="mb-btn mb-btn-primary" href="/login">Cotizar ahora</a>
+        <a class="mb-btn mb-btn-secondary" href="/contacto">Contactar</a>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="mb-footer">
+      <div>© <span th:text="${#dates.format(#dates.createNow(),'yyyy')}">2026</span> Master Boys</div>
+    </div>
+
+  </div>
+
+</body>
+</html>

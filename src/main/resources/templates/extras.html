@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/styles/masterboys.css}">
+  <title>Pistas y show - Master Boys</title>
+
+  <style>
+    html, body { overflow-x: hidden; }
+    .mb-page{
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(1200px 600px at 15% 20%, rgba(0, 230, 255, .18), transparent 55%),
+        radial-gradient(900px 520px at 85% 65%, rgba(255, 140, 0, .14), transparent 60%),
+        radial-gradient(700px 500px at 70% 20%, rgba(140, 70, 255, .14), transparent 60%),
+        linear-gradient(135deg, rgba(0,0,0,.95), rgba(10,12,16,.96));
+    }
+    .mb-page::after{
+      content:"";
+      position:absolute; inset:-20%;
+      background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 26px 26px;
+      transform: rotate(8deg);
+      opacity: .20;
+      pointer-events:none;
+    }
+    .mb-wrap{ position: relative; z-index: 1; padding: 18px 0 28px; }
+
+    .mb-hero{
+      border:1px solid rgba(241,241,239,.12);
+      background: rgba(255,255,255,.03);
+      border-radius: 18px;
+      padding: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 45px rgba(0,0,0,.35);
+    }
+    .mb-hero h1{ margin:0; font-size: clamp(26px, 4vw, 42px); line-height:1.05; }
+    .mb-hero p{ margin: 8px 0 0; opacity:.92; max-width: 980px; }
+
+    .mb-gallery{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .mb-tile{
+      border:1px solid rgba(241,241,239,.12);
+      background: rgba(255,255,255,.03);
+      border-radius: 18px;
+      overflow:hidden;
+      cursor:pointer;
+      box-shadow: 0 18px 45px rgba(0,0,0,.25);
+      transition: transform .12s ease, background .12s ease;
+    }
+    .mb-tile:hover{ transform: translateY(-2px); background: rgba(255,255,255,.05); }
+    .mb-tile img{
+      width:100%;
+      height: 200px;
+      object-fit: cover;
+      display:block;
+      filter: contrast(1.05) saturate(1.10);
+    }
+    .mb-cap{ padding: 10px 12px; font-weight: 700; opacity:.92; }
+
+    .mb-lightbox{
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.78);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 9999;
+    }
+    .mb-lightbox.open{ display:flex; }
+    .mb-lightbox-inner{
+      width: min(980px, 96vw);
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid rgba(241,241,239,.12);
+      background: rgba(10,12,16,.95);
+      box-shadow: 0 30px 90px rgba(0,0,0,.60);
+      position: relative;
+    }
+    .mb-lightbox-inner img{
+      width:100%;
+      max-height: 78vh;
+      object-fit: contain;
+      display:block;
+      background: rgba(0,0,0,.65);
+    }
+    .mb-lightbox-close{
+      position:absolute; top:10px; right:10px;
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      border:1px solid rgba(241,241,239,.14);
+      background: rgba(255,255,255,.06);
+      color: #f1f1ef;
+      cursor:pointer;
+      font-weight:900;
+    }
+    .mb-lightbox-close:hover{ background: rgba(255,255,255,.10); }
+  </style>
+</head>
+
+<body class="mb-page">
+
+  <div class="mb-topbar">
+    <div class="mb-topbar-inner">
+      <div class="mb-brand">
+        <img src="/images/logo.png" alt="Master Boys">
+        <div class="mb-brand-title">
+          <strong>Master Boys</strong>
+          <span>Galería</span>
+        </div>
+      </div>
+
+      <nav class="mb-nav">
+        <a href="/">Inicio</a>
+        <a href="/nosotros">Nosotros</a>
+        <a href="/paquetes">Paquetes</a>
+        <a href="/contacto">Contacto</a>
+        <a href="/login">Acceso</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="mb-container mb-wrap">
+
+    <section class="mb-hero">
+      <h1>🪩 Pistas y show</h1>
+      <p>Pista iluminada, botargas, robot iluminado, máquina de humo y mucho mas.</p>
+    </section>
+
+    <section class="mb-gallery">
+      <div class="mb-tile" data-src="/images/galeria/extras/1.png">
+        <img src="/images/galeria/extras/1.png" alt="Extra 1">
+        <div class="mb-cap">Extra 1</div>
+      </div>
+
+      <div class="mb-tile" data-src="/images/galeria/extras/2.png">
+        <img src="/images/galeria/extras/2.png" alt="Extra 2">
+        <div class="mb-cap">Extra 2</div>
+      </div>
+
+      <div class="mb-tile" data-src="/images/galeria/extras/3.png">
+        <img src="/images/galeria/extras/3.png" alt="Extra 3">
+        <div class="mb-cap">Extra 3</div>
+      </div>
+
+      <div class="mb-tile" data-src="/images/galeria/extras/4.png">
+        <img src="/images/galeria/extras/4.png" alt="Extra 4">
+        <div class="mb-cap">Extra 4</div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="mb-lightbox" id="mbLightbox" aria-hidden="true">
+    <div class="mb-lightbox-inner">
+      <button class="mb-lightbox-close" type="button" id="mbLbClose">✕</button>
+      <img id="mbLbImg" src="" alt="Vista ampliada">
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const lb = document.getElementById("mbLightbox");
+      const lbImg = document.getElementById("mbLbImg");
+      const closeBtn = document.getElementById("mbLbClose");
+
+      function open(src){ lbImg.src = src; lb.classList.add("open"); }
+      function close(){ lb.classList.remove("open"); lbImg.src = ""; }
+
+      document.addEventListener("click", (e) => {
+        const tile = e.target.closest(".mb-tile");
+        if(tile) open(tile.dataset.src);
+      });
+
+      closeBtn.addEventListener("click", close);
+      lb.addEventListener("click", (e) => { if(e.target === lb) close(); });
+      document.addEventListener("keydown", (e) => { if(e.key === "Escape") close(); });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/styles/masterboys.css}">
+  <title>Admin - Oferta</title>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="mb-topbar">
+    <div class="mb-topbar-inner">
+      <div class="mb-brand">
+        <img src="/images/logo.png" alt="Master Boys">
+        <div class="mb-brand-title">
+          <strong>Master Boys</strong>
+          <span th:text="${modo=='editar'} ? 'Admin · Editar oferta' : 'Admin · Nueva oferta'"></span>
+        </div>
+      </div>
+
+      <nav class="mb-nav">
+        <a href="/admin/ofertas">Ofertas</a>
+        <a href="/admin/panel">Panel</a>
+        <a href="/logout">Cerrar sesión</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="mb-container">
+
+    <!-- CARD: FORM -->
+    <div class="mb-card">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;">
+        <div>
+          <h1 style="margin:0 0 6px 0;"
+              th:text="${modo=='editar'} ? 'Editar oferta' : 'Nueva oferta'"></h1>
+          <div style="opacity:.9;">Configura nombre, precio, duración y si está activa.</div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="mb-btn mb-btn-secondary" href="/admin/ofertas">⬅ Volver</a>
+          <a class="mb-btn mb-btn-secondary" href="/admin/panel">Panel</a>
+        </div>
+      </div>
+
+      <hr class="mb-hr">
+
+      <form class="mb-form"
+            th:action="@{/admin/ofertas/guardar}"
+            th:object="${oferta}"
+            method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="mb-grid">
+          <div class="mb-field">
+            <label class="mb-label">Nombre</label>
+            <input class="mb-input" type="text" th:field="*{nombre}" placeholder="Ej. Audio Completo" required>
+          </div>
+
+          <div class="mb-field">
+            <label class="mb-label">Precio base (MXN)</label>
+            <input class="mb-input" type="number" step="0.01" th:field="*{precioBase}" placeholder="0.00" required>
+          </div>
+
+          <div class="mb-field">
+            <label class="mb-label">Duración (horas)</label>
+            <input class="mb-input" type="number" min="1" th:field="*{duracionHoras}" required>
+          </div>
+
+          <div class="mb-field" style="display:flex;align-items:center;gap:10px;margin-top:26px;">
+            <input class="mb-checkbox" type="checkbox" th:field="*{activo}">
+            <label class="mb-label" style="margin:0;">Activo</label>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          <button class="mb-btn mb-btn-primary" type="submit">Guardar</button>
+          <a class="mb-btn mb-btn-secondary" href="/admin/ofertas">Cancelar</a>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- CARD: COMPONENTES (solo editar) -->
+    <div class="mb-card" th:if="${modo == 'editar'}">
+
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;">
+        <div>
+          <h2 style="margin:0 0 6px 0;">Componentes</h2>
+          <div style="opacity:.9;">Recursos consumidos por esta oferta (para disponibilidad / stock).</div>
+        </div>
+        <span class="mb-pill">Oferta #<span th:text="${oferta.id}"></span></span>
+      </div>
+
+      <hr class="mb-hr">
+
+      <!-- FORM: AGREGAR COMPONENTE -->
+      <form class="mb-form"
+            th:action="@{|/admin/ofertas/${oferta.id}/componentes/agregar|}"
+            method="post">
+
+        <div class="mb-grid">
+          <div class="mb-field" style="grid-column: span 2;">
+            <label class="mb-label">Recurso</label>
+            <select class="mb-input" name="recursoId" required>
+              <option value="" disabled selected>-- Selecciona un recurso --</option>
+              <option th:each="r : ${recursos}"
+                      th:value="${r.id}"
+                      th:text="${r.clave + ' - ' + r.nombre + ' (stock: ' + r.stockTotal + ')'}">
+              </option>
+            </select>
+          </div>
+
+          <div class="mb-field">
+            <label class="mb-label">Unidades consumidas</label>
+            <input class="mb-input" type="number" name="unidades" min="1" value="1" required>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          <button class="mb-btn mb-btn-primary" type="submit">Agregar</button>
+        </div>
+      </form>
+
+      <hr class="mb-hr">
+
+      <!-- TABLA: COMPONENTES -->
+      <div class="mb-table-wrap">
+        <table class="mb-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Clave</th>
+              <th>Recurso</th>
+              <th style="text-align:right;">Unidades</th>
+              <th style="width:140px;"></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr th:if="${#lists.isEmpty(componentes)}">
+              <td colspan="5" style="text-align:center;opacity:.85;">
+                No hay componentes aún.
+              </td>
+            </tr>
+
+            <tr th:each="c : ${componentes}">
+              <td th:text="${c.id}"></td>
+              <td th:text="${c.recurso.clave}"></td>
+              <td th:text="${c.recurso.nombre}"></td>
+              <td style="text-align:right;" th:text="${c.unidadesConsumidas}"></td>
+              <td style="text-align:right;">
+                <form th:action="@{|/admin/ofertas/${oferta.id}/componentes/${c.id}/eliminar|}"
+                      method="post"
+                      style="display:inline;">
+                  <button class="mb-btn mb-btn-danger" type="submit"
+                          onclick="return confirm('¿Quitar este componente de la oferta?');">
+                    Quitar
+                  </button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

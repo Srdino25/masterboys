@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/styles/masterboys.css}">
+  <title>Registro - Master Boys</title>
+</head>
+
+<body>
+
+  <!-- TOPBAR (pública) -->
+  <div class="mb-topbar">
+    <div class="mb-topbar-inner">
+      <div class="mb-brand">
+        <img src="/images/logo.png" alt="Master Boys">
+        <div class="mb-brand-title">
+          <strong>Master Boys</strong>
+          <span>Crear cuenta</span>
+        </div>
+      </div>
+
+      <nav class="mb-nav">
+        <a href="/">Inicio</a>
+        <a href="/nosotros">Nosotros</a>
+        <a href="/paquetes">Paquetes</a>
+        <a href="/contacto">Contacto</a>
+        <a class="mb-nav-cta" href="/login">Iniciar sesión</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="mb-container">
+
+    <!-- Card centrada -->
+    <div class="mb-auth">
+      <div class="mb-card mb-auth-card">
+
+        <div class="mb-auth-head">
+          <h1 style="margin:0 0 6px 0;">Registro de cliente</h1>
+          <p style="margin:0;opacity:.9;">
+            Crea tu cuenta para cotizar y contratar tu evento.
+          </p>
+        </div>
+
+        <!-- Error -->
+        <div th:if="${error}" class="mb-alert err" style="margin-top:12px;">
+          ❌ <span th:text="${error}"></span>
+        </div>
+
+        <hr class="mb-hr">
+
+        <form class="mb-form" method="post" th:object="${form}" th:action="@{/registro}">
+
+          <div class="mb-grid">
+
+            <div class="mb-col-12">
+              <div class="mb-field">
+                <label class="mb-label">Nombre</label>
+                <input class="mb-input" type="text" th:field="*{nombre}" placeholder="Tu nombre completo" required>
+              </div>
+            </div>
+
+            <div class="mb-col-12">
+              <div class="mb-field">
+                <label class="mb-label">Email</label>
+                <input class="mb-input" type="email" th:field="*{email}" placeholder="correo@ejemplo.com" required>
+              </div>
+            </div>
+
+            <div class="mb-col-12">
+              <div class="mb-field">
+                <label class="mb-label">Teléfono (opcional)</label>
+                <input class="mb-input" type="text" th:field="*{telefono}" placeholder="Ej. 55 1234 5678">
+              </div>
+            </div>
+
+            <div class="mb-col-12 mb-col-md-6">
+              <div class="mb-field">
+                <label class="mb-label">Contraseña</label>
+                <input class="mb-input" type="password" th:field="*{password}" placeholder="••••••••" required>
+              </div>
+            </div>
+
+            <div class="mb-col-12 mb-col-md-6">
+              <div class="mb-field">
+                <label class="mb-label">Confirmar contraseña</label>
+                <input class="mb-input" type="password" th:field="*{password2}" placeholder="••••••••" required>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="mb-btn mb-btn-primary mb-btn-block" type="submit">
+            Crear cuenta
+          </button>
+
+        </form>
+
+        <div class="mb-auth-links">
+          <p style="margin:10px 0 0 0;">
+            ¿Ya tienes cuenta?
+            <a class="mb-link" href="/login">Volver a login</a>
+          </p>
+          <p style="margin:6px 0 0 0;">
+            <a class="mb-link" href="/">← Volver al inicio</a>
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

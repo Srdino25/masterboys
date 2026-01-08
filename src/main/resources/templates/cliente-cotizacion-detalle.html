@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/styles/masterboys.css}">
+  <title>Detalle de cotización - Master Boys</title>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="mb-topbar">
+    <div class="mb-topbar-inner">
+      <div class="mb-brand">
+        <img src="/images/logo.png" alt="Master Boys">
+        <div class="mb-brand-title">
+          <strong>Master Boys</strong>
+          <span>Detalle de cotización</span>
+        </div>
+      </div>
+
+      <nav class="mb-nav">
+        <a href="/cliente/panel">Panel</a>
+        <a href="/logout">Cerrar sesión</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="mb-container">
+
+    <div class="mb-grid">
+      <!-- Columna principal -->
+      <div class="mb-col-8">
+
+        <div class="mb-card">
+          <h1 style="margin:0 0 6px;">Detalle de cotización</h1>
+          <p style="margin:0;opacity:.9;">
+            Revisa tu evento y confirma si hay disponibilidad.
+          </p>
+
+          <!-- ✅ OK (cuando viene por param.ok) -->
+          <div class="mb-alert ok" th:if="${param.ok}" style="margin-top:12px;">
+            ✅ Evento confirmado
+          </div>
+
+          <hr class="mb-hr">
+
+          <!-- Datos del evento -->
+          <div class="mb-grid" style="gap:12px;">
+            <div class="mb-col-12 mb-col-md-6">
+              <div class="mb-card" style="padding:14px;">
+                <div style="opacity:.85;font-size:.9rem;">ID</div>
+                <div style="font-size:1.25rem;font-weight:800;" th:text="${evento.id}">0</div>
+              </div>
+            </div>
+
+            <div class="mb-col-12 mb-col-md-6">
+              <div class="mb-card" style="padding:14px;">
+                <div style="opacity:.85;font-size:.9rem;">Fecha</div>
+                <div style="font-size:1.1rem;font-weight:750;" th:text="${evento.fecha}">2026-01-01</div>
+              </div>
+            </div>
+
+            <div class="mb-col-12 mb-col-md-6">
+              <div class="mb-card" style="padding:14px;">
+                <div style="opacity:.85;font-size:.9rem;">Horario</div>
+                <div style="font-size:1.1rem;font-weight:750;">
+                  <span th:text="${evento.horaInicio}">00:00</span> - <span th:text="${evento.horaFin}">00:00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-col-12 mb-col-md-6">
+              <div class="mb-card" style="padding:14px;">
+                <div style="opacity:.85;font-size:.9rem;">Dirección</div>
+                <div style="font-size:1rem;font-weight:650;" th:text="${evento.direccion}">Dirección</div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="mb-hr">
+
+          <!-- Servicios -->
+          <h2 style="margin:0 0 10px;">Servicios</h2>
+
+          <div class="mb-card" style="padding:14px;">
+            <div class="mb-grid" style="gap:10px;">
+              <div class="mb-col-12" th:each="it : ${items}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;
+                            padding:10px 12px;border:1px solid rgba(241,241,239,.12);
+                            border-radius:14px;background:rgba(255,255,255,.02);">
+                  <div style="font-weight:750;" th:text="${it.oferta.nombre}">Servicio</div>
+                  <div style="font-weight:800;">
+                    $<span th:text="${it.precioUnitario}">0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="mb-hr">
+
+          <!-- Totales -->
+          <div class="mb-grid" style="gap:12px;">
+            <div class="mb-col-12 mb-col-md-4">
+              <div class="mb-card" style="padding:14px;">
+                <div style="opacity:.85;font-size:.9rem;">Subtotal</div>
+                <div style="font-size:1.2rem;font-weight:900;">
+                  $<span th:text="${evento.subtotal}">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-col-12 mb-col-md-4">
+              <div class="mb-card" style="padding:14px;">
+                <div style="opacity:.85;font-size:.9rem;">Descuento</div>
+                <div style="font-size:1rem;font-weight:800;">
+                  <span th:text="${evento.descuentoPorcentaje}">0</span>% —
+                  $<span th:text="${evento.descuentoMxn}">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-col-12 mb-col-md-4">
+              <div class="mb-card" style="padding:14px;">
+                <div style="opacity:.85;font-size:.9rem;">Total</div>
+                <div style="font-size:1.3rem;font-weight:950;">
+                  $<span th:text="${evento.total}">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="mb-hr">
+
+          <!-- Disponibilidad -->
+          <h2 style="margin:0 0 10px;">Disponibilidad</h2>
+
+          <!-- ✅ Disponible -->
+          <div th:if="${disp.disponible}">
+            <div class="mb-alert ok" style="margin-bottom:12px;">
+              ✅ Disponible
+            </div>
+
+            <form method="post" th:action="@{'/cliente/cotizacion/' + ${evento.id} + '/confirmar'}">
+              <!-- Si usas CSRF habilitado en algún punto, esto evita fallos -->
+              <input type="hidden" th:if="${_csrf != null}"
+                     th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;">
+                <a class="mb-btn mb-btn-secondary" href="/cliente/panel">⬅ Volver</a>
+                <button class="mb-btn mb-btn-primary" type="submit"
+                        onclick="return confirm('¿Confirmar este evento?');">
+                  ✅ Confirmar evento
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- ❌ No disponible -->
+          <div th:if="${!disp.disponible}">
+            <div class="mb-alert err" style="margin-bottom:10px;">
+              ❌ No disponible
+            </div>
+
+            <div class="mb-card" style="padding:14px;">
+              <h3 style="margin:0 0 8px;">Motivos</h3>
+              <ul style="margin:0;padding-left:18px;">
+                <li th:each="r : ${disp.razones}" th:text="${r}"></li>
+              </ul>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+              <a class="mb-btn mb-btn-secondary" href="/cliente/panel">⬅ Volver</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Columna derecha -->
+      <div class="mb-col-4">
+        <div class="mb-card">
+          <h2 style="margin-bottom:8px;">Siguiente paso</h2>
+          <p style="margin-top:0;">
+            Si el evento está disponible, confirma para apartar la fecha/horario.
+          </p>
+          <p style="margin:0;opacity:.9;">
+            Si no está disponible, prueba con otro horario o fecha.
+          </p>
+        </div>
+
+        <div class="mb-card">
+          <h2 style="margin-bottom:8px;">Acciones rápidas</h2>
+          <a class="mb-btn mb-btn-orange" href="/cliente/panel" style="width:100%;">Ir al panel</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/styles/masterboys.css}">
+  <title>Cotización creada - Master Boys</title>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="mb-topbar">
+    <div class="mb-topbar-inner">
+      <div class="mb-brand">
+        <img src="/images/logo.png" alt="Master Boys">
+        <div class="mb-brand-title">
+          <strong>Master Boys</strong>
+          <span>Cotización creada</span>
+        </div>
+      </div>
+
+      <nav class="mb-nav">
+        <a href="/cliente/panel">Panel</a>
+        <a href="/logout">Cerrar sesión</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="mb-container">
+
+    <div class="mb-grid">
+      <div class="mb-col-12">
+
+        <div class="mb-card" style="text-align:center;">
+          <h1 style="margin-bottom:8px;">✅ Cotización creada</h1>
+
+          <p style="margin-top:0;">
+            Tu evento quedó registrado con ID:
+            <b th:text="${eventoId}">0</b>
+          </p>
+
+          <div class="mb-alert ok" style="margin:14px auto;max-width:720px;">
+            🎉 En el siguiente paso haremos la validación de disponibilidad y confirmación.
+          </div>
+
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
+            <a class="mb-btn mb-btn-secondary" href="/cliente/panel">⬅ Volver al panel</a>
+            <a class="mb-btn mb-btn-primary"
+               th:href="@{|/cliente/cotizacion/${eventoId}|}">
+              Ver detalle / confirmar
+            </a>
+          </div>
+
+          <p style="margin-top:16px;opacity:.85;">
+            Si no ves el botón de confirmar es porque tu flujo todavía no lo requiere o no está disponible.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

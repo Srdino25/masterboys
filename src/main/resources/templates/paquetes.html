@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/styles/masterboys.css}">
+  <title>Paquetes - Master Boys</title>
+</head>
+
+<body>
+
+  <!-- TOPBAR (pública) -->
+  <div class="mb-topbar">
+    <div class="mb-topbar-inner">
+      <div class="mb-brand">
+        <img src="/images/logo.png" alt="Master Boys">
+        <div class="mb-brand-title">
+          <strong>Master Boys</strong>
+          <span>Paquetes y Servicios</span>
+        </div>
+      </div>
+
+      <nav class="mb-nav">
+        <a href="/">Inicio</a>
+        <a href="/nosotros">Nosotros</a>
+        <a href="/paquetes">Paquetes</a>
+        <a href="/contacto">Contacto</a>
+        <a class="mb-nav-cta" href="/login">Cotizar</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="mb-container">
+
+    <div class="mb-card">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;">
+        <div>
+          <h1 style="margin:0 0 6px 0;">Paquetes y Servicios</h1>
+          <div style="opacity:.9;">
+            Aquí puedes consultar precios y duración. Para cotizar con fecha y disponibilidad, inicia sesión.
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="mb-btn mb-btn-secondary" href="/">← Volver</a>
+          <a class="mb-btn mb-btn-primary" href="/login">Cotizar ahora</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- LISTA EN CARDS -->
+    <div class="mb-grid" style="margin-top:14px;">
+
+      <div class="mb-col-12 mb-col-md-6 mb-col-lg-4"
+           th:each="o : ${ofertas}">
+        <div class="mb-card mb-card-hover">
+
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;">
+            <div>
+              <h3 style="margin:0 0 6px 0;" th:text="${o.nombre}">Nombre</h3>
+
+              <span class="mb-pill"
+                    th:text="${o.tipo}">
+                Tipo
+              </span>
+            </div>
+
+            <div style="text-align:right;">
+              <div style="font-size:1.2rem;font-weight:800;">
+                $<span th:text="${o.precioBase}">0</span>
+              </div>
+              <div style="opacity:.85;">
+                <span th:text="${o.duracionHoras}">0</span> hrs
+              </div>
+            </div>
+          </div>
+
+          <p th:if="${o.descripcion != null and !#strings.isEmpty(o.descripcion)}"
+             style="margin:10px 0 0 0;opacity:.9;"
+             th:text="${o.descripcion}">
+            Descripción
+          </p>
+
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="mb-btn mb-btn-secondary" href="/login">Cotizar con fecha</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Vacío -->
+      <div class="mb-col-12" th:if="${#lists.isEmpty(ofertas)}">
+        <div class="mb-card">
+          <b>No hay servicios disponibles por el momento.</b>
+          <p style="opacity:.9;margin-top:6px;">Vuelve más tarde o contáctanos.</p>
+          <a class="mb-btn mb-btn-secondary" href="/contacto">Contacto</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="mb-footer">
+      <div>© <span th:text="${#dates.format(#dates.createNow(),'yyyy')}">2026</span> Master Boys</div>
+      <div class="mb-footer-links">
+        <a href="/nosotros">Nosotros</a>
+        <a href="/paquetes">Paquetes</a>
+        <a href="/contacto">Contacto</a>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

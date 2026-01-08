@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/styles/masterboys.css}">
+  <title>Admin - Recursos</title>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="mb-topbar">
+    <div class="mb-topbar-inner">
+      <div class="mb-brand">
+        <img src="/images/logo.png" alt="Master Boys">
+        <div class="mb-brand-title">
+          <strong>Master Boys</strong>
+          <span>Admin · Inventario</span>
+        </div>
+      </div>
+
+      <nav class="mb-nav">
+        <a href="/admin/panel">Panel</a>
+        <a href="/admin/eventos">Agenda</a>
+        <a href="/logout">Cerrar sesión</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="mb-container">
+
+    <!-- Mensajes -->
+    <div th:if="${ok}" class="mb-alert ok">
+      ✅ <span th:text="${ok}"></span>
+    </div>
+
+    <div th:if="${error}" class="mb-alert err">
+      ❌ <span th:text="${error}"></span>
+    </div>
+
+    <div class="mb-card">
+
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;">
+        <div>
+          <h1 style="margin:0 0 6px 0;">Inventario (Recursos)</h1>
+          <div style="opacity:.9;">
+            Administra el stock que se usa para validar disponibilidad (audio, iluminación, pistas, etc.).
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="mb-btn mb-btn-secondary" href="/admin/panel">⬅ Volver al panel</a>
+          <a class="mb-btn mb-btn-primary" href="/admin/recursos/nuevo">➕ Nuevo recurso</a>
+        </div>
+      </div>
+
+      <hr class="mb-hr">
+
+      <div class="mb-table-wrap">
+        <table class="mb-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Clave</th>
+              <th>Nombre</th>
+              <th style="text-align:right;">Stock</th>
+              <th>Activo</th>
+              <th style="width:220px;"></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr th:if="${#lists.isEmpty(recursos)}">
+              <td colspan="6" style="text-align:center;opacity:.85;">
+                No hay recursos.
+              </td>
+            </tr>
+
+            <tr th:each="r : ${recursos}">
+              <td th:text="${r.id}"></td>
+              <td th:text="${r.clave}"></td>
+              <td th:text="${r.nombre}"></td>
+              <td style="text-align:right;" th:text="${r.stockTotal}"></td>
+              <td>
+                <span class="mb-pill" th:text="${r.activo ? 'Sí' : 'No'}"></span>
+              </td>
+
+              <td style="text-align:right;">
+                <a class="mb-btn mb-btn-secondary"
+                   th:href="@{|/admin/recursos/${r.id}/editar|}">
+                  Editar
+                </a>
+
+                <form th:action="@{|/admin/recursos/${r.id}/eliminar|}"
+                      method="post"
+                      style="display:inline;">
+                  <button class="mb-btn mb-btn-danger"
+                          type="submit"
+                          onclick="return confirm('¿Seguro que deseas eliminar este recurso?');">
+                    Eliminar
+                  </button>
+                </form>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

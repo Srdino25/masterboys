@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/styles/masterboys.css}">
+  <title>Panel Cliente - Master Boys</title>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="mb-topbar">
+    <div class="mb-topbar-inner">
+      <div class="mb-brand">
+        <img src="/images/logo.png" alt="Master Boys">
+        <div class="mb-brand-title">
+          <strong>Master Boys</strong>
+          <span>Cliente · Panel</span>
+        </div>
+      </div>
+
+      <nav class="mb-nav">
+        <a href="/cliente/cotizar">Cotizar</a>
+        <a href="/logout">Cerrar sesión</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="mb-container">
+
+    <div class="mb-card">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;">
+        <div>
+          <h1 style="margin:0 0 6px 0;">Panel Cliente</h1>
+          <div style="opacity:.9;">
+            Bienvenido 👋 Aquí podrás cotizar y contratar tu evento con Audio e Iluminación Master Boys.
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="mb-btn mb-btn-primary" href="/cliente/cotizar">🎉 Cotizar / Contratar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-grid" style="margin-top:14px;">
+
+      <div class="mb-col-12 mb-col-md-6">
+        <div class="mb-card">
+          <h2 style="margin-top:0;">🎧 Cotizar tu evento</h2>
+          <p style="opacity:.9;margin-top:6px;">
+            Elige fecha, horario y servicios. El sistema valida disponibilidad y te muestra el total con descuento.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <a class="mb-btn mb-btn-primary" href="/cliente/cotizar">Ir a cotizar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-col-12 mb-col-md-6">
+        <div class="mb-card">
+          <h2 style="margin-top:0;">📞 Contacto rápido</h2>
+          <p style="opacity:.9;margin-top:6px;">
+            ¿Dudas o cambios? Puedes comunicarte para confirmar detalles del evento.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <a class="mb-btn mb-btn-secondary" href="/cliente/cotizar">Ver servicios</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="mb-card" style="margin-top:14px;">
+      <h3 style="margin-top:0;">Sesión</h3>
+      <p style="opacity:.9;margin-top:6px;">Cuando termines, cierra sesión para proteger tu cuenta.</p>
+      <a class="mb-btn mb-btn-danger" href="/logout"
+         onclick="return confirm('¿Seguro que deseas cerrar sesión?');">
+        Cerrar sesión
+      </a>
+    </div>
+
+  </div>
+
+</body>
+</html>

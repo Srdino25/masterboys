@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/styles/masterboys.css}">
+  <title>Admin - Agenda</title>
+</head>
+
+<body>
+
+  <!-- TOPBAR (admin) -->
+  <div class="mb-topbar">
+    <div class="mb-topbar-inner">
+      <div class="mb-brand">
+        <img src="/images/logo.png" alt="Master Boys">
+        <div class="mb-brand-title">
+          <strong>Master Boys</strong>
+          <span>Agenda (Admin)</span>
+        </div>
+      </div>
+
+      <nav class="mb-nav">
+        <a href="/admin/panel">Panel</a>
+        <a href="/logout">Cerrar sesión</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="mb-container">
+
+    <div class="mb-card">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;">
+        <div>
+          <h1 style="margin:0 0 6px;">Agenda</h1>
+          <p style="margin:0;opacity:.9;">
+            Cotizados / Pendientes / Confirmados
+          </p>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="mb-btn mb-btn-secondary" href="/admin/panel">⬅ Volver al panel</a>
+        </div>
+      </div>
+
+      <hr class="mb-hr">
+
+      <!-- Tabla responsiva -->
+      <div style="overflow:auto;border:1px solid rgba(241,241,239,.12);border-radius:16px;">
+        <table style="width:100%;border-collapse:collapse;min-width:820px;">
+          <thead>
+            <tr style="text-align:left;background:rgba(255,255,255,.03);">
+              <th style="padding:12px 14px;border-bottom:1px solid rgba(241,241,239,.12);">ID</th>
+              <th style="padding:12px 14px;border-bottom:1px solid rgba(241,241,239,.12);">Fecha</th>
+              <th style="padding:12px 14px;border-bottom:1px solid rgba(241,241,239,.12);">Horario</th>
+              <th style="padding:12px 14px;border-bottom:1px solid rgba(241,241,239,.12);">Cliente</th>
+              <th style="padding:12px 14px;border-bottom:1px solid rgba(241,241,239,.12);">Estatus</th>
+              <th style="padding:12px 14px;border-bottom:1px solid rgba(241,241,239,.12);">Total</th>
+              <th style="padding:12px 14px;border-bottom:1px solid rgba(241,241,239,.12);">Acción</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <!-- Vacío -->
+            <tr th:if="${#lists.isEmpty(eventos)}">
+              <td colspan="7" style="padding:14px;opacity:.85;">
+                No hay eventos en agenda.
+              </td>
+            </tr>
+
+            <!-- Filas -->
+            <tr th:each="e : ${eventos}"
+                style="border-bottom:1px solid rgba(241,241,239,.08);">
+              <td style="padding:12px 14px;font-weight:800;" th:text="${e.id}">0</td>
+              <td style="padding:12px 14px;" th:text="${e.fecha}">2026-01-01</td>
+              <td style="padding:12px 14px;" th:text="${e.horaInicio + ' - ' + e.horaFin}">00:00 - 00:00</td>
+              <td style="padding:12px 14px;" th:text="${e.usuario.email}">correo@ejemplo.com</td>
+
+              <!-- Estatus con “pill” -->
+              <td style="padding:12px 14px;">
+                <span style="display:inline-block;padding:6px 10px;border-radius:999px;
+                             border:1px solid rgba(241,241,239,.16);
+                             background:rgba(255,255,255,.03);
+                             font-weight:750;font-size:.9rem;"
+                      th:text="${e.estatus}">
+                  ESTATUS
+                </span>
+              </td>
+
+              <td style="padding:12px 14px;font-weight:900;">
+                $<span th:text="${e.total}">0</span>
+              </td>
+
+              <td style="padding:12px 14px;">
+                <a class="mb-btn mb-btn-primary"
+                   style="padding:8px 12px;"
+                   th:href="@{'/admin/eventos/' + ${e.id}}">
+                  Ver
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+        <a class="mb-btn mb-btn-secondary" href="/admin/panel">⬅ Volver</a>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

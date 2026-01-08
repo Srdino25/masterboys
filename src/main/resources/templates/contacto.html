@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/styles/masterboys.css}">
+  <title>Contacto - Master Boys</title>
+
+  <!-- Estilos SOLO para esta página (no afecta el resto) -->
+  <style>
+    .mb-contact-page{
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;   /* ✅ solo quita scroll lateral */
+  overflow-y:auto;     /* ✅ permite scroll vertical */
+}
+    .mb-contact-bg{
+      position:absolute; inset:0; z-index:0;
+      background:
+        radial-gradient(1100px 520px at 15% 25%, rgba(0,230,255,.18), transparent 60%),
+        radial-gradient(900px 520px at 85% 50%, rgba(255,140,0,.14), transparent 62%),
+        radial-gradient(700px 480px at 70% 18%, rgba(140,70,255,.14), transparent 62%),
+        linear-gradient(135deg, rgba(0,0,0,.95), rgba(10,12,16,.96));
+      filter:saturate(1.15);
+    }
+    .mb-contact-bg::after{
+      content:"";
+      position:absolute; inset:-20%;
+      background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 26px 26px;
+      transform: rotate(8deg);
+      opacity: .22;
+    }
+
+    .mb-contact-inner{ position:relative; z-index:1; padding:18px 0 26px; }
+
+    .mb-contact-hero{ padding:18px 0 8px; }
+    .mb-contact-title{
+      display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap;
+      margin-bottom: 10px;
+    }
+    .mb-contact-title h1{
+      margin:0;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing:.5px;
+      line-height:1.05;
+    }
+    .mb-badge{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(241,241,239,.16);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 0 0 1px rgba(255,140,0,.08) inset;
+      font-weight: 750;
+      font-size: .9rem;
+      opacity: .95;
+    }
+
+    .mb-contact-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 980px){
+      .mb-contact-grid{ grid-template-columns: 1fr; }
+    }
+
+    .mb-card2{
+      border:1px solid rgba(241,241,239,.12);
+      background: rgba(255,255,255,.03);
+      border-radius: 18px;
+      padding: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 45px rgba(0,0,0,.35);
+    }
+
+    .mb-hr2{ border:none; border-top:1px solid rgba(241,241,239,.12); margin:14px 0; }
+
+    .mb-contact-info{
+      display:grid;
+      gap: 10px;
+    }
+
+    .mb-info-row{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(241,241,239,.12);
+      background: rgba(0,0,0,.16);
+    }
+    .mb-info-ico{
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      display:grid; place-items:center;
+      border:1px solid rgba(241,241,239,.12);
+      background: rgba(255,255,255,.05);
+      flex: 0 0 auto;
+      font-size: 18px;
+    }
+    .mb-info-row strong{ display:block; font-size: 1rem; }
+    .mb-info-row span{ opacity:.9; font-size: .95rem; }
+
+    .mb-form2{
+      display:grid;
+      gap: 10px;
+    }
+    .mb-row2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 680px){
+      .mb-row2{ grid-template-columns: 1fr; }
+    }
+
+    .mb-field2 label{
+      display:block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      opacity:.95;
+    }
+    .mb-input2, .mb-textarea2{
+      width:100%;
+      border-radius: 14px;
+      border:1px solid rgba(241,241,239,.14);
+      background: rgba(0,0,0,.18);
+      padding: 12px 12px;
+      color: rgba(241,241,239,.95);
+      outline: none;
+    }
+    .mb-textarea2{ min-height: 120px; resize: vertical; }
+    .mb-input2:focus, .mb-textarea2:focus{
+      border-color: rgba(0,230,255,.45);
+      box-shadow: 0 0 0 3px rgba(0,230,255,.12);
+    }
+
+    .mb-actions2{
+      display:flex; gap:10px; flex-wrap:wrap;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    /* Mapa responsive */
+    .mb-map{
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid rgba(241,241,239,.12);
+      background: rgba(0,0,0,.18);
+    }
+    .mb-map iframe{
+      width:100%;
+      height: 360px;
+      border:0;
+      display:block;
+    }
+    @media (max-width: 980px){
+      .mb-map iframe{ height: 300px; }
+    }
+
+    .mb-note{
+      opacity:.9;
+      font-size: .95rem;
+      margin: 10px 0 0;
+    }
+  </style>
+</head>
+
+<body class="mb-contact-page">
+  <div class="mb-contact-bg"></div>
+
+  <!-- TOPBAR pública -->
+  <div class="mb-topbar">
+    <div class="mb-topbar-inner">
+      <div class="mb-brand">
+        <img src="/images/logo.png" alt="Master Boys">
+        <div class="mb-brand-title">
+          <strong>Master Boys</strong>
+          <span>Contacto</span>
+        </div>
+      </div>
+
+      <nav class="mb-nav">
+        <a href="/">Inicio</a>
+        <a href="/nosotros">Nosotros</a>
+        <a href="/paquetes">Paquetes</a>
+        <a class="mb-nav-cta" href="/contacto">Contacto</a>
+        <a href="/login">Acceso</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="mb-container mb-contact-inner">
+
+    <div class="mb-contact-hero">
+      <div class="mb-contact-title">
+        <h1>CONTÁCTANOS</h1>
+        <span class="mb-badge">Respuesta rápida • Cotizaciones</span>
+      </div>
+      <p style="margin:0;opacity:.9;max-width:920px;">
+        Déjanos tus datos y te contactamos. También puedes escribir directo por WhatsApp.
+      </p>
+    </div>
+
+    <div class="mb-contact-grid">
+
+      <!-- IZQUIERDA: Datos + Form -->
+      <section class="mb-card2">
+
+        <h2 style="margin:0 0 10px;">Atención inmediata</h2>
+
+        <div class="mb-contact-info">
+          <div class="mb-info-row">
+            <div class="mb-info-ico">📞</div>
+            <div>
+              <strong>Teléfono</strong>
+              <span>+52 772 133 2438</span>
+              <span>+52 772 137 8137</span>
+            </div>
+          </div>
+
+          <div class="mb-info-row">
+            <div class="mb-info-ico">✉️</div>
+            <div>
+              <strong>Email</strong>
+              <span>masterboys@email.com</span>
+            </div>
+          </div>
+
+          <div class="mb-info-row">
+            <div class="mb-info-ico">🟢</div>
+            <div>
+              <strong>WhatsApp</strong>
+              <span>Escríbenos y te respondemos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-actions2" style="justify-content:flex-start;margin-top:10px;">
+          <!-- Cambia el número en el link wa.me -->
+          <a class="mb-btn mb-btn-orange" target="_blank" rel="noopener"
+             href="https://wa.me/527721332438?text=Hola%20Master%20Boys%2C%20quiero%20una%20cotizaci%C3%B3n%20para%20un%20evento.">
+            💬 WhatsApp
+          </a>
+        </div>
+
+        <hr class="mb-hr2">
+
+        <h2 style="margin:0 0 10px;">Envíanos un mensaje</h2>
+
+
+        <form class="mb-form2" action="#" method="get">
+
+          <div class="mb-row2">
+            <div class="mb-field2">
+              <label>Nombre</label>
+              <input class="mb-input2" type="text" name="nombre" placeholder="Tu nombre" required>
+            </div>
+
+            <div class="mb-field2">
+              <label>Email</label>
+              <input class="mb-input2" type="email" name="email" placeholder="correo@ejemplo.com" required>
+            </div>
+          </div>
+
+          <div class="mb-row2">
+            <div class="mb-field2">
+              <label>Teléfono</label>
+              <input class="mb-input2" type="text" name="telefono" placeholder="Ej. 55 1234 5678">
+            </div>
+
+            <div class="mb-field2">
+              <label>Asunto</label>
+              <input class="mb-input2" type="text" name="asunto" placeholder="Cotización / Información">
+            </div>
+          </div>
+
+          <div class="mb-field2">
+            <label>Comentarios</label>
+            <textarea class="mb-textarea2" name="mensaje" placeholder="Cuéntanos fecha, lugar y qué servicios te interesan..."></textarea>
+          </div>
+
+          <div class="mb-actions2">
+            <a class="mb-btn mb-btn-secondary" href="/">⬅ Volver</a>
+            <button class="mb-btn mb-btn-primary" type="submit"
+              onclick="alert('✅ Mensaje listo (demo). Si quieres que se envíe de verdad, conectamos este form al backend.'); return false;">
+              📩 Enviar
+            </button>
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- DERECHA: MAPA -->
+      <aside class="mb-card2">
+        <h2 style="margin:0 0 10px;">Ubicación</h2>
+
+        <div class="mb-map">
+
+          <iframe
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3612.745505808331!2d-99.35362992491216!3d20.410181181088834!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d3dcd8d6bf5c1b%3A0xe51badf43a6a3be3!2sMatamoros%2C%20Manzana%20Centro%2C%2042390%20Alfajayucan%2C%20Hgo.!5e1!3m2!1ses-419!2smx!4v1767836970151!5m2!1ses-419!2smx">
+          </iframe>
+        </div>
+
+        <p class="mb-note" style="margin-top:10px;">
+          📍Matamoros no. 2, Manzana Centro, 42390 Alfajayucan, Hgo.
+
+        <hr class="mb-hr2">
+
+        <h3 style="margin:0 0 10px;">Horario</h3>
+        <p style="margin:0;opacity:.92;">Lun - Dom: 10:00 a 22:00</p>
+        <p style="margin:6px 0 0;opacity:.92;">Soporte por WhatsApp: 24/7</p>
+      </aside>
+
+    </div>
+
+  </div>
+</body>
+</html>

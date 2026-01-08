@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/styles/masterboys.css}">
+  <title>Cotizar - Master Boys</title>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="mb-topbar">
+    <div class="mb-topbar-inner">
+      <div class="mb-brand">
+        <img src="/images/logo.png" alt="Master Boys">
+        <div class="mb-brand-title">
+          <strong>Master Boys</strong>
+          <span>Cotizar / Contratar</span>
+        </div>
+      </div>
+
+      <nav class="mb-nav">
+        <a href="/cliente/panel">Panel</a>
+        <a href="/logout">Cerrar sesión</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="mb-container">
+
+    <div class="mb-grid">
+      <!-- Columna principal -->
+      <div class="mb-col-8">
+
+        <div class="mb-card">
+          <h1 style="margin-bottom:6px;">Cotizar / Contratar</h1>
+          <p style="margin-top:0;">
+            Completa los datos del evento y selecciona tus servicios. El sistema aplicará el descuento automáticamente.
+          </p>
+
+          <!-- ALERT ERROR -->
+          <div class="mb-alert error" th:if="${error}" style="margin-top:12px;">
+            ❌ <span th:text="${error}"></span>
+          </div>
+
+          <hr style="border:none;border-top:1px solid rgba(241,241,239,.12);margin:16px 0;">
+
+          <form class="mb-form" method="post" th:object="${form}" th:action="@{/cliente/cotizar}">
+
+            <!-- Bloque fecha / horas -->
+            <div class="mb-row">
+              <div>
+                <label>Fecha</label>
+                <input type="date" th:field="*{fecha}" required>
+              </div>
+              <div>
+                <label>Tipo de evento</label>
+                <input type="text" th:field="*{tipoEvento}" placeholder="XV, Boda, Cumple...">
+              </div>
+            </div>
+
+            <div class="mb-row">
+              <div>
+                <label>Hora inicio</label>
+                <input type="time" th:field="*{horaInicio}" required>
+              </div>
+              <div>
+                <label>Hora fin</label>
+                <input type="time" th:field="*{horaFin}" required>
+              </div>
+            </div>
+
+            <div class="mb-row">
+              <div>
+                <label>Dirección</label>
+                <textarea th:field="*{direccion}" required placeholder="Calle, número, colonia, municipio..."></textarea>
+              </div>
+              <div>
+                <label>Referencia</label>
+                <textarea th:field="*{referencia}" placeholder="Entre calles, punto de referencia..."></textarea>
+              </div>
+            </div>
+
+            <hr style="border:none;border-top:1px solid rgba(241,241,239,.12);margin:6px 0;">
+
+            <h2 style="margin:0 0 6px;">Selecciona servicios</h2>
+            <p style="margin:0 0 10px;">
+              * Audio e Iluminación son excluyentes (solo puedes elegir uno de cada grupo).
+            </p>
+
+            <!-- ✅ SERVICIOS (CORRECTO CON th:field) -->
+            <div class="mb-card" style="padding:14px;">
+              <div class="mb-grid" style="gap:10px;">
+                <div class="mb-col-12" th:each="o : ${ofertas}">
+                  <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(241,241,239,.12);border-radius:14px;background:rgba(255,255,255,.02);cursor:pointer;">
+                    <input
+                      type="checkbox"
+                      th:field="*{ofertasSeleccionadas}"
+                      th:value="${o.id}"
+                      th:attr="data-id=${o.id}"
+                      style="width:18px;height:18px;"
+                    >
+                    <span th:text="${o.nombre}" style="font-weight:650;"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botones -->
+            <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:12px;">
+              <a class="mb-btn mb-btn-secondary" href="/cliente/panel">⬅ Volver</a>
+              <button class="mb-btn mb-btn-primary" type="submit">✨ Cotizar</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- Columna derecha -->
+      <div class="mb-col-4">
+        <div class="mb-card">
+          <h2 style="margin-bottom:8px;">Tips rápidos</h2>
+          <p style="margin-top:0;">
+            ✅ Entre más servicios agregues, más descuento se aplica (hasta el máximo).
+          </p>
+          <p>
+            ✅ Revisa bien fecha y horario, porque la disponibilidad depende de traslapes.
+          </p>
+          <p>
+            💡 Si no puedes elegir Audio/Iluminación a la vez, es normal: se bloquean para evitar conflictos.
+          </p>
+        </div>
+
+        <div class="mb-card">
+          <h2 style="margin-bottom:8px;">Soporte</h2>
+          <p style="margin-top:0;">¿Dudas? Contacta al admin o vuelve al panel.</p>
+          <a class="mb-btn mb-btn-orange" href="/cliente/panel" style="width:100%;">Ir al panel</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ✅ Grupos por ID (según tu BD)
+    const grupos = {
+      audio: [1, 2],           // Audio Básico / Completo
+      iluminacion: [3, 4],     // Iluminación Básica / Completa
+      pista: [12, 13]          // Pista grande / mediana
+    };
+
+    // ✅ OJO: ahora el name es el del DTO (Spring lo genera) -> "ofertasSeleccionadas"
+    function getCheckboxById(id) {
+      return document.querySelector(
+        `input[type="checkbox"][name="ofertasSeleccionadas"][data-id="${id}"]`
+      );
+    }
+
+    function actualizarBloqueos() {
+      const checks = Array.from(
+        document.querySelectorAll('input[type="checkbox"][name="ofertasSeleccionadas"]')
+      );
+
+      checks.forEach(c => c.disabled = false);
+
+      Object.keys(grupos).forEach(grupo => {
+        const ids = grupos[grupo];
+        const delGrupo = ids.map(getCheckboxById).filter(Boolean);
+
+        const seleccionado = delGrupo.find(c => c.checked);
+        if (seleccionado) {
+          delGrupo.forEach(c => {
+            if (c !== seleccionado) c.disabled = true;
+          });
+        }
+      });
+    }
+
+    document.addEventListener("change", (e) => {
+      if (e.target && e.target.matches('input[type="checkbox"][name="ofertasSeleccionadas"]')) {
+        actualizarBloqueos();
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", actualizarBloqueos);
+  </script>
+
+</body>
+</html>
